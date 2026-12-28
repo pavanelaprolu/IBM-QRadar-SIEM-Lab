@@ -1,0 +1,13 @@
+timestamp,log_source,device_type,event_name,username,source_ip,destination_ip,severity,action
+2026-12-27 09:10:15,Windows-Server-01,Windows Server,Failed Login,pavan,192.168.1.105,192.168.1.10,Medium,Failure
+2026-12-27 09:12:20,Windows-Server-01,Windows Server,Failed Login,admin,192.168.1.105,192.168.1.10,High,Failure
+2026-12-27 09:14:30,Windows-Server-01,Windows Server,Failed Login,admin,192.168.1.105,192.168.1.10,High,Failure
+2026-12-27 09:16:45,Windows-Server-01,Windows Server,Successful Login,pavan,192.168.1.110,192.168.1.10,Low,Success
+2026-12-27 09:20:10,Linux-Server-01,Linux Server,SSH Login Failure,root,192.168.1.120,192.168.1.20,High,Failure
+2026-12-27 09:22:35,Linux-Server-01,Linux Server,SSH Login Failure,root,192.168.1.120,192.168.1.20,High,Failure
+2026-12-27 09:25:40,Linux-Server-01,Linux Server,SSH Login Success,ubuntu,192.168.1.115,192.168.1.20,Low,Success
+2026-12-27 09:30:05,Firewall-01,Firewall,Connection Blocked,unknown,203.0.113.50,192.168.1.10,High,Blocked
+2026-12-27 09:32:15,Firewall-01,Firewall,Connection Allowed,unknown,192.168.1.110,192.168.1.10,Low,Allowed
+2026-12-27 09:35:25,Firewall-01,Firewall,Port Scan Detected,unknown,203.0.113.60,192.168.1.20,Critical,Blocked
+2026-12-27 09:40:10,IDS-01,IDS/IPS,SQL Injection Attempt,unknown,203.0.113.70,192.168.1.30,Critical,Detected
+2026-12-27 09:45:30,IDS-01,IDS/IPS,Malicious Traffic Detected,unknown,203.0.113.80,192.168.1.30,High,Detected
