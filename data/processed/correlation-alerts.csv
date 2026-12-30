@@ -1,0 +1,2 @@
+﻿source_ip,username,failed_attempts,successful_login,destination_ip,alert_type,priority
+203.0.113.25,admin,8,Yes,192.168.1.10,Potential Brute-Force Activity,High
