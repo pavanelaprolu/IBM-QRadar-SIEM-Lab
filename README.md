@@ -1,132 +1,275 @@
-**# IBM QRadar SIEM Lab**
+# IBM QRadar SIEM Lab
+
+### Security Monitoring | Log Analysis | Offense Investigation | Threat Detection
+
+A hands-on Security Information and Event Management (SIEM) investigation lab demonstrating IBM QRadar concepts through Python-based security log analysis, event correlation, suspicious activity detection, and incident response documentation.
+
+---
+
+## Project Overview
+
+The IBM QRadar SIEM Lab is designed to demonstrate practical security monitoring and incident investigation workflows.
+
+This project focuses on analyzing authentication events, identifying suspicious login patterns, investigating potential brute-force activity, and generating structured security alerts using Python.
+
+It provides hands-on exposure to SIEM concepts and security analyst investigation techniques.
+
+## Project Objectives
+
+- Understand SIEM monitoring and investigation concepts.
+- Analyze security event logs.
+- Investigate suspicious authentication activities.
+- Identify repeated failed login attempts.
+- Develop a Python-based event correlation engine.
+- Generate potential security alerts.
+- Apply MITRE ATT&CK framework concepts.
+- Document incident investigation and response procedures.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Security event analysis and automation |
+| IBM QRadar Concepts | SIEM investigation workflows |
+| CSV | Security event datasets |
+| Git | Version control |
+| GitHub | Project hosting and portfolio |
+| PowerShell | Development and execution |
+| MITRE ATT&CK | Threat technique mapping |
+| Markdown | Technical documentation |
+
+## Project Architecture
+
+```text
+Security Event Dataset
+        |
+        v
+CSV Event Processing
+        |
+        v
+Log Source Analysis
+        |
+        v
+Offense Investigation
+        |
+        v
+Event Correlation Engine
+        |
+        v
+Suspicious Activity Detection
+        |
+        v
+Security Alert Generation
+        |
+        v
+Incident Investigation
+        |
+        v
+Final Investigation Reports
+```
+
+## Project Structure
+
+```text
+IBM-QRadar-SIEM-Lab/
+│
+├── data/
+│   ├── raw/
+│   │   └── offense-events.csv
+│   │
+│   └── processed/
+│       └── correlation-alerts.csv
+│
+├── scripts/
+│   ├── analyze_log_sources.py
+│   ├── investigate_offenses.py
+│   └── correlation_engine.py
+│
+├── docs/
+│   ├── QRadar-Architecture.md
+│   ├── Events-vs-Offenses.md
+│   ├── Incident-Investigation-Workflow.md
+│   └── QRadar-Incident-Response.md
+│
+├── reports/
+│   ├── day-01/
+│   ├── day-05/
+│   └── day-06/
+│       └── Final-Project-Report.md
+│
+├── screenshots/
+│   ├── day-05/
+│   └── day-06/
+│
+└── README.md
+```
 
+*The structure above summarizes the main project components. Additional existing files and folders may also be present.*
 
+## Key Features
 
-**## Project Overview**
+### 1. Security Log Analysis
 
+- Processes security event datasets.
+- Examines authentication activities.
+- Analyzes source and destination IP addresses.
+- Identifies relevant event attributes.
 
+### 2. Offense Investigation
 
-**This project demonstrates the fundamental concepts and practical investigation workflows of IBM QRadar SIEM from a Security Operations Center (SOC) Analyst perspective.**
+- Examines suspicious security events.
+- Reviews event severity.
+- Supports investigation of potential security incidents.
+- Organizes investigation findings.
 
+### 3. Event Correlation Engine
 
+A custom Python correlation engine groups authentication events using:
 
-**The project focuses on understanding security events, offense generation, log source analysis, correlation rules, and security incident investigation.**
+- Source IP address.
+- Username.
+- Authentication action.
 
+It identifies repeated failed authentication attempts using a configurable threshold.
 
+```python
+FAILURE_THRESHOLD = 5
+```
 
-**## Project Objectives**
+When the threshold is reached, the engine generates a potential brute-force activity alert.
 
+### 4. Security Alert Generation
 
+The correlation engine generates structured alerts containing:
 
-**- Understand IBM QRadar SIEM architecture.**
+- Source IP address.
+- Username.
+- Number of failed attempts.
+- Successful login indicator.
+- Destination IP address.
+- Alert type.
+- Priority.
 
-**- Learn the difference between Events and Offenses.**
+Generated alerts are saved in:
 
-**- Analyze security log sources.**
+```text
+data/processed/correlation-alerts.csv
+```
 
-**- Perform sample offense investigations.**
+### 5. Incident Investigation
 
-**- Understand correlation rules and detection logic.**
+The project includes documentation covering:
 
-**- Document security investigation findings.**
+- Incident identification.
+- Security event analysis.
+- Evidence collection.
+- Incident classification.
+- MITRE ATT&CK mapping.
+- Incident response recommendations.
 
+## MITRE ATT&CK Mapping
 
+| Technique | Technique ID | Description |
+|---|---|---|
+| Brute Force | T1110 | Repeated authentication attempts |
+| Password Guessing | T1110.001 | Potential password guessing |
+| Valid Accounts | T1078 | Potential misuse of legitimate accounts |
 
-**## Technologies and Concepts**
+These are relevant investigation mappings, not confirmed attacker techniques.
 
+## Installation and Execution
 
+### Prerequisites
 
-**- IBM QRadar SIEM**
+- Python 3.x
+- Git
+- Windows PowerShell or compatible terminal
 
-**- Security Information and Event Management (SIEM)**
+### Step 1: Clone Repository
 
-**- Security Event Analysis**
+```bash
+git clone https://github.com/pavanelaprolu/IBM-QRadar-SIEM-Lab.git
+```
 
-**- Offense Investigation**
+### Step 2: Navigate to Project
 
-**- Log Source Management**
+```bash
+cd IBM-QRadar-SIEM-Lab
+```
 
-**- Correlation Rules**
+### Step 3: Run Log Source Analysis
 
-**- Incident Documentation**
+```bash
+python scripts/analyze_log_sources.py
+```
 
+### Step 4: Run Offense Investigation
 
+```bash
+python scripts/investigate_offenses.py
+```
 
-**## Project Structure**
+### Step 5: Run Correlation Engine
 
+```bash
+python scripts/correlation_engine.py
+```
 
+### Step 6: Review Generated Alerts
 
-**```text**
+```bash
+Get-Content data/processed/correlation-alerts.csv
+```
 
-**IBM-QRadar-SIEM-Lab/**
+## Project Development Timeline
 
-**│**
+| Day | Activities |
+|---|---|
+| Day 01 | Project initialization and setup |
+| Day 02 | Security event analysis |
+| Day 03 | Offense investigation |
+| Day 04 | Event correlation and detection |
+| Day 05 | Incident investigation and documentation |
+| Day 06 | Final validation and project documentation |
 
-**├── data/**
+## Skills Demonstrated
 
-**│   ├── raw/**
+- SIEM Monitoring Concepts
+- Security Event Analysis
+- Log Investigation
+- Offense Investigation
+- Event Correlation
+- Brute-Force Detection
+- Python Automation
+- CSV Data Processing
+- Incident Investigation
+- MITRE ATT&CK Framework
+- Technical Documentation
+- Git and GitHub
 
-**│   └── processed/**
+## Future Enhancements
 
-**│**
+- Real-time security log ingestion.
+- Advanced correlation rules.
+- Automated alert prioritization.
+- Threat intelligence integration.
+- Security monitoring dashboard.
+- Integration with a live IBM QRadar environment.
 
-**├── docs/**
+## Project Disclaimer
 
-**├── scripts/**
+This is an educational SIEM investigation lab developed using sample security event datasets and Python-based analysis.
 
-**├── reports/**
+The project demonstrates IBM QRadar SIEM concepts and investigation workflows. It does not represent a production IBM QRadar deployment.
 
-**│   ├── day-01/**
+## Author
 
-**│   └── incident-reports/**
+**Pavan Kumar Elaprolu**
 
-**│**
+GitHub: [pavanelaprolu](https://github.com/pavanelaprolu)
 
-**├── screenshots/**
+---
 
-**│   └── day-01/**
+**Project:** IBM QRadar SIEM Lab
 
-**│**
-
-**└── README.md**
-
-**```**
-
-
-
-**## Six-Day Development Plan**
-
-
-
-**| Day | Tasks |**
-
-**|---|---|**
-
-**| Day 1 | Project setup and QRadar fundamentals |**
-
-**| Day 2 | Log source analysis |**
-
-**| Day 3 | Sample offense investigation |**
-
-**| Day 4 | Correlation rule concepts |**
-
-**| Day 5 | Investigation documentation |**
-
-**| Day 6 | Final review and portfolio completion |**
-
-
-
-**## Learning Outcomes**
-
-
-
-**This project demonstrates foundational knowledge of SIEM monitoring, security event analysis, offense investigation, and SOC documentation workflows.**
-
-
-
-**## Disclaimer**
-
-
-
-**This is an educational cybersecurity lab. All sample logs and investigation scenarios are intended for authorized learning and defensive security purposes.**
-
+**Focus:** Security Monitoring, Threat Detection and Incident Investigation
